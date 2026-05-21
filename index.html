@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knight Global VR Training World</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#111;color:white}
+.header{padding:20px;background:#1f2937;text-align:center}
+.container{display:flex;height:calc(100vh - 80px)}
+.sidebar{width:25%;background:#222;padding:15px;overflow:auto}
+.main{flex:1;padding:20px}
+.room{background:#2d3748;padding:20px;border-radius:15px}
+button{padding:10px;margin:5px;border-radius:8px;border:none;background:#3b82f6;color:white;cursor:pointer}
+.card{background:#333;padding:10px;border-radius:10px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Knight Global VR Training World</h1>
+<p>Walk through stations and learn products</p>
+</div>
+
+<div class="container">
+<div class="sidebar">
+<h3>Stations</h3>
+<div id="buttons"></div>
+</div>
+
+<div class="main">
+<div class="room">
+<h2 id="title"></h2>
+<p id="view"></p>
+
+<div class="card">
+<h3>Customer Problem</h3>
+<p id="problem"></p>
+</div>
+
+<div class="card">
+<h3>Recommendation</h3>
+<p id="recommend"></p>
+</div>
+
+<button onclick="prevRoom()">Previous</button>
+<button onclick="nextRoom()">Next</button>
+</div>
+</div>
+</div>
+
+<script>
+const rooms=[
+{
+name:"Lift Assist Cell",
+view:"You see an operator lifting a heavy seat assembly with a lift assist.",
+problem:"Operators lift a 65lb seat assembly all day.",
+recommend:"Use Lift Assist + custom end effector."
+},
+{
+name:"Rail Systems",
+view:"A suspended tool moves across a bridge rail.",
+problem:"Operators push suspended parts manually.",
+recommend:"Use Rail System for X/Y movement."
+},
+{
+name:"Torque Reaction Arena",
+view:"A nutrunner is attached to a torque tube.",
+problem:"Operators complain about wrist strain.",
+recommend:"Use Torque Tube."
+},
+{
+name:"Balancer Bay",
+view:"A tool floats almost weightless.",
+problem:"Heavy tool used all shift.",
+recommend:"Use Balancer."
+}
+]
+
+let current=0;
+
+function loadRoom(){
+document.getElementById("title").innerText=rooms[current].name;
+document.getElementById("view").innerText=rooms[current].view;
+document.getElementById("problem").innerText=rooms[current].problem;
+document.getElementById("recommend").innerText=rooms[current].recommend;
+}
+
+function nextRoom(){
+current=(current+1)%rooms.length;
+loadRoom();
+}
+
+function prevRoom(){
+current=(current-1+rooms.length)%rooms.length;
+loadRoom();
+}
+
+let btnDiv=document.getElementById("buttons");
+rooms.forEach((r,i)=>{
+let b=document.createElement("button");
+b.innerText=r.name;
+b.onclick=()=>{current=i;loadRoom()};
+btnDiv.appendChild(b);
+});
+
+loadRoom();
+</script>
+</body>
+</html>
